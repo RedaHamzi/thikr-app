@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --islamic-green: #1B5E20;
+  --islamic-green-light: #4CAF50;
+  --islamic-gold: #D4AF37;
+  --islamic-gold-light: #F5D061;
+  --islamic-cream: #FFF8E7;
+  --islamic-dark: #1A1A2E;
+  --islamic-sand: #F5F0E8;
+  --islamic-border: #E8DCC8;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    box-sizing: border-box;
+  }
+
+  input[type="text"],
+  textarea,
+  input[type="number"] {
+    user-select: text;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Cairo', 'Amiri', 'Arabic Typesetting', 'Traditional Arabic', 'Noto Naskh Arabic', system-ui, sans-serif;
+    background-color: var(--islamic-cream);
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body[dir="rtl"] {
+    font-family: 'Cairo', 'Amiri', 'Arabic Typesetting', 'Traditional Arabic', 'Noto Naskh Arabic', system-ui, sans-serif;
+  }
+
+  #root {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@layer components {
+  /* Active press effects - NO hover effects */
+  .btn-press {
+    @apply transition-transform duration-150 ease-out active:scale-90;
+  }
+
+  .btn-press-sm {
+    @apply transition-transform duration-150 ease-out active:scale-95;
+  }
+
+  /* Counter circle */
+  .counter-circle {
+    background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.15), transparent 60%),
+                linear-gradient(145deg, #ffffff, #f5f0e8);
+    box-shadow: 0 8px 32px rgba(27, 94, 32, 0.15),
+                inset 0 2px 8px rgba(212, 175, 55, 0.1),
+                0 0 0 3px rgba(212, 175, 55, 0.2);
+  }
+
+  /* Islamic pattern overlay */
+  .islamic-pattern {
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+      radial-gradient(circle at 0% 0%, rgba(27, 94, 32, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px, 20px 20px;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-2 rounded-full bg-islamic-border overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+    background: linear-gradient(90deg, var(--islamic-green), var(--islamic-green-light));
+  }
+
+  /* Card styles */
+  .islamic-card {
+    @apply bg-white rounded-2xl shadow-sm border border-islamic-border;
+  }
+
+  /* Nav item */
+  .nav-item {
+    @apply flex flex-col items-center gap-0.5 px-4 py-2 rounded-xl transition-colors duration-200;
+  }
+
+  .nav-item.active {
+    @apply text-islamic-green;
+  }
+
+  .nav-item:not(.active) {
+    @apply text-gray-400;
+  }
+
+  /* Badge glow effect */
+  .badge-earned {
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.6));
+  }
+
+  .badge-locked {
+    @apply grayscale opacity-40;
+  }
+
+  /* Gold shimmer */
+  .gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      #D4AF37 0%,
+      #F5D061 25%,
+      #D4AF37 50%,
+      #F5D061 75%,
+      #D4AF37 100%
+    );
+    background-size: 200% auto;
+    animation: shimmer 2.5s linear infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* RTL support */
+  [dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(27, 94, 32, 0.3);
+  border-radius: 2px;
+}
+
+/* Safe area insets for mobile */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Smooth page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}

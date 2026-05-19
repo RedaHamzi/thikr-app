@@ -1,0 +1,87 @@
+{
+  "app": {
+    "title": "Thikr Counter",
+    "subtitle": "Glorify your Lord",
+    "loading": "Loading..."
+  },
+  "nav": {
+    "home": "Home",
+    "history": "History",
+    "badges": "Badges",
+    "settings": "Settings"
+  },
+  "counter": {
+    "target": "Target",
+    "save": "Save Session",
+    "reset": "Reset",
+    "saved_success": "Saved successfully! ✨",
+    "select_thikr": "Select Thikr",
+    "count_label": "Current Count",
+    "progress": "Progress",
+    "tap_hint": "Tap to count",
+    "nothing_to_save": "Nothing to save yet"
+  },
+  "history": {
+    "title": "Thikr History",
+    "empty": "No history yet",
+    "empty_hint": "Start counting and save your sessions",
+    "count": "Count",
+    "date": "Date",
+    "time": "Time",
+    "total": "Total",
+    "sessions": "Sessions",
+    "clear_all": "Clear All",
+    "confirm_clear": "Clear all history?",
+    "confirm_yes": "Yes",
+    "confirm_no": "Cancel"
+  },
+  "badges": {
+    "title": "Achievements",
+    "subtitle": "Keep doing Thikr to unlock achievements",
+    "current_streak": "Day Streak",
+    "total_days": "Days of Thikr",
+    "bronze": "Bronze Trophy",
+    "silver": "Silver Trophy",
+    "gold": "Gold Trophy",
+    "special": "Special Trophy",
+    "locked": "Locked",
+    "earned": "Earned",
+    "days_required": "{{days}} days required",
+    "days_remaining": "{{days}} days remaining",
+    "mashaallah": "MashaAllah!"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "arabic": "العربية",
+    "english": "English",
+    "about": "About",
+    "version": "Version 1.0",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "data": "Data",
+    "export_data": "Export Data",
+    "clear_data": "Clear Data",
+    "clear_confirm": "Clear all data? This cannot be undone.",
+    "stats": "Statistics",
+    "total_thikr": "Total Thikr",
+    "total_sessions": "Total Sessions",
+    "best_streak": "Best Streak",
+    "about_text": "Islamic Thikr Counter App. Designed to help you maintain your daily remembrance of Allah."
+  },
+  "thikr": {
+    "subhanallah": "سبحان الله",
+    "alhamdulillah": "الحمد لله",
+    "allahuakbar": "الله أكبر",
+    "lailahaillallah": "لا إله إلا الله",
+    "astaghfirullah": "أستغفر الله",
+    "hawqala": "لا حول ولا قوة إلا بالله",
+    "basmala": "بسم الله الرحمن الرحيم",
+    "salawat": "اللهم صل على محمد",
+    "tahlil": "لا إله إلا الله وحده",
+    "hasbiyallah": "حسبي الله ونعم الوكيل",
+    "subhanallah_wabihamdih": "سبحان الله وبحمده",
+    "subhanallah_alatheem": "سبحان الله العظيم"
+  }
+}

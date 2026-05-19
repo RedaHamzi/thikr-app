@@ -1,0 +1,87 @@
+{
+  "app": {
+    "title": "عداد الأذكار",
+    "subtitle": "سبح بحمد ربك",
+    "loading": "جاري التحميل..."
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "history": "السجل",
+    "badges": "الإنجازات",
+    "settings": "الإعدادات"
+  },
+  "counter": {
+    "target": "الهدف",
+    "save": "حفظ الجلسة",
+    "reset": "إعادة",
+    "saved_success": "تم الحفظ بنجاح! ✨",
+    "select_thikr": "اختر الذكر",
+    "count_label": "العدد الحالي",
+    "progress": "التقدم",
+    "tap_hint": "اضغط للعد",
+    "nothing_to_save": "لا يوجد عدد للحفظ"
+  },
+  "history": {
+    "title": "سجل الأذكار",
+    "empty": "لا يوجد سجل بعد",
+    "empty_hint": "ابدأ بالذكر وحفظ جلساتك",
+    "count": "العدد",
+    "date": "التاريخ",
+    "time": "الوقت",
+    "total": "المجموع الكلي",
+    "sessions": "الجلسات",
+    "clear_all": "مسح الكل",
+    "confirm_clear": "هل تريد مسح كل السجل؟",
+    "confirm_yes": "نعم",
+    "confirm_no": "لا"
+  },
+  "badges": {
+    "title": "الإنجازات",
+    "subtitle": "استمر في الذكر لفتح الإنجازات",
+    "current_streak": "أيام متواصلة",
+    "total_days": "أيام من الذكر",
+    "bronze": "الكأس البرونزي",
+    "silver": "الكأس الفضي",
+    "gold": "الكأس الذهبي",
+    "special": "الكأس الخاص",
+    "locked": "مقفل",
+    "earned": "تم الحصول عليه",
+    "days_required": "{{days}} يوم مطلوب",
+    "days_remaining": "{{days}} يوم متبقي",
+    "mashaallah": "ما شاء الله!"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "language": "اللغة",
+    "arabic": "العربية",
+    "english": "English",
+    "about": "عن التطبيق",
+    "version": "الإصدار 1.0",
+    "theme": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "data": "البيانات",
+    "export_data": "تصدير البيانات",
+    "clear_data": "مسح البيانات",
+    "clear_confirm": "هل تريد مسح جميع البيانات؟ لا يمكن التراجع.",
+    "stats": "الإحصائيات",
+    "total_thikr": "إجمالي الأذكار",
+    "total_sessions": "إجمالي الجلسات",
+    "best_streak": "أفضل سلسلة",
+    "about_text": "تطبيق عداد الأذكار الإسلامية. صمم لمساعدتك على المداومة على الذكر يوميًا."
+  },
+  "thikr": {
+    "subhanallah": "سبحان الله",
+    "alhamdulillah": "الحمد لله",
+    "allahuakbar": "الله أكبر",
+    "lailahaillallah": "لا إله إلا الله",
+    "astaghfirullah": "أستغفر الله",
+    "hawqala": "لا حول ولا قوة إلا بالله",
+    "basmala": "بسم الله الرحمن الرحيم",
+    "salawat": "اللهم صل على محمد",
+    "tahlil": "لا إله إلا الله وحده",
+    "hasbiyallah": "حسبي الله ونعم الوكيل",
+    "subhanallah_wabihamdih": "سبحان الله وبحمده",
+    "subhanallah_alatheem": "سبحان الله العظيم"
+  }
+}
