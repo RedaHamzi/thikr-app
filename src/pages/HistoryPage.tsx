@@ -41,7 +41,7 @@ export default function HistoryPage() {
           className="bg-white border-b border-islamic-border px-4 py-3"
           dir={isRtl ? 'rtl' : 'ltr'}
         >
-          <div className="flex items-center justify-between max-w-md mx-auto">
+          <div className="flex items-center justify-between w-full">
             <div className="flex items-center gap-2">
               <BarChart2 size={16} className="text-islamic-green" />
               <span className="text-sm text-gray-600">
@@ -63,7 +63,7 @@ export default function HistoryPage() {
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto px-4 py-4 max-w-md mx-auto w-full">
+      <div className="flex-1 overflow-y-auto px-4 py-4 w-full">
         {history.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 20 }}

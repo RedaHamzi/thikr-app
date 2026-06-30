@@ -78,7 +78,7 @@ export default function HomePage() {
 
       <IslamicHeader />
 
-      <div className="flex-1 flex flex-col px-4 py-4 gap-4 max-w-md mx-auto w-full">
+      <div className="flex-1 flex flex-col px-4 py-4 gap-4 w-full">
 
         {/* Streak indicator */}
         {streak > 0 && (

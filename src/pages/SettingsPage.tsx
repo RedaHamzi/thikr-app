@@ -48,7 +48,7 @@ export default function SettingsPage() {
       <IslamicHeader title={t('settings.title')} compact />
 
       <div
-        className="flex-1 overflow-y-auto px-4 py-4 space-y-4 max-w-md mx-auto w-full"
+        className="flex-1 overflow-y-auto px-4 py-4 space-y-4 w-full"
         dir={isRtl ? 'rtl' : 'ltr'}
       >
         {/* Language Section */}

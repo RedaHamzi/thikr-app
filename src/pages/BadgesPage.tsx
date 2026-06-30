@@ -29,7 +29,7 @@ export default function BadgesPage() {
         className="px-4 py-4 space-y-4"
         dir={isRtl ? 'rtl' : 'ltr'}
       >
-        <div className="flex gap-3 max-w-md mx-auto w-full">
+        <div className="flex gap-3 w-full">
           {/* Streak card */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -69,7 +69,7 @@ export default function BadgesPage() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, type: 'spring' }}
-            className="max-w-md mx-auto w-full"
+            className="w-full"
           >
             <div
               className="rounded-2xl p-4 flex items-center gap-3"
@@ -99,7 +99,7 @@ export default function BadgesPage() {
         )}
 
         {/* Badges List */}
-        <div className="max-w-md mx-auto w-full space-y-3 pb-4">
+        <div className="w-full space-y-3 pb-4">
           <p className="text-xs text-gray-400 text-center mb-2">{t('badges.subtitle')}</p>
 
           {BADGE_DEFINITIONS.map((def, index) => {

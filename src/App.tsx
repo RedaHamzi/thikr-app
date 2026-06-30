@@ -77,9 +77,8 @@ function AppContent() {
   return (
     <BrowserRouter>
       <div
-        className="h-full flex flex-col"
+        className="h-full flex flex-col w-full sm:max-w-[480px]"
         style={{
-          maxWidth: 480,
           margin: '0 auto',
           background: 'var(--islamic-cream)',
           boxShadow: '0 0 40px rgba(0,0,0,0.1)',
