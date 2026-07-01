@@ -4,15 +4,23 @@ import { useTranslation } from 'react-i18next';
 import { RotateCcw, Save, ChevronDown } from 'lucide-react';
 import { useCounter } from '../hooks/useCounter';
 import { useStreak } from '../hooks/useStreak';
-import { thikrList } from '../data/thikr-list';
-import { addHistoryEntry, markTodayActive } from '../services/storage';
+import { addHistoryEntry, markTodayActive } from '../services/db-storage';
 import IslamicHeader from '../components/IslamicHeader';
 import Toast from '../components/Toast';
 
 export default function HomePage() {
   const { t, i18n } = useTranslation();
   const isRtl = i18n.language === 'ar';
-  const { selectedThikr, setSelectedThikr, count, increment, decrement, reset } = useCounter();
+  const {
+    thikrList,
+    selectedThikr,
+    setSelectedThikr,
+    count,
+    increment,
+    decrement,
+    reset,
+    loading,
+  } = useCounter();
   const { streak, refresh, checkBadge } = useStreak();
 
   const [toastMsg, setToastMsg] = useState('');
@@ -23,15 +31,11 @@ export default function HomePage() {
 
   const currentThikr = thikrList.find(t => t.id === selectedThikr);
   const hasTarget = !!currentThikr?.targetCount;
-  const progress = hasTarget
-    ? Math.min(count / (currentThikr!.targetCount!), 1)
-    : 0;
+  const progress = hasTarget ? Math.min(count / (currentThikr!.targetCount!), 1) : 0;
 
   const handleIncrement = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
     increment();
     setPopKey(k => k + 1);
-
-    // Ripple effect
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -46,9 +50,10 @@ export default function HomePage() {
       setToastVisible(true);
       return;
     }
-    const thikr = thikrList.find(t => t.id === selectedThikr)!;
+    const thikr = thikrList.find(t => t.id === selectedThikr);
+    if (!thikr) return;
     const now = new Date();
-    addHistoryEntry({
+    await addHistoryEntry({
       thikrId: thikr.id,
       thikrNameAr: thikr.nameAr,
       thikrNameEn: thikr.nameEn,
@@ -56,17 +61,34 @@ export default function HomePage() {
       date: now.toISOString().split('T')[0],
       time: now.toTimeString().split(' ')[0],
     });
-    markTodayActive();
-    refresh();
-    checkBadge(streak);
+    await markTodayActive();
+    await refresh();
+    await checkBadge(streak);
     reset();
     setToastMsg(t('counter.saved_success'));
     setToastVisible(true);
-  }, [count, selectedThikr, reset, t, streak, refresh, checkBadge]);
+  }, [count, selectedThikr, thikrList, reset, t, streak, refresh, checkBadge]);
 
   const handleThikrChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedThikr(e.target.value);
   }, [setSelectedThikr]);
+
+  if (loading) {
+    return (
+      <div className="flex-1 flex items-center justify-center">
+        <div className="flex gap-1">
+          {[0, 1, 2].map(i => (
+            <motion.div
+              key={i}
+              className="w-2 h-2 rounded-full bg-islamic-green"
+              animate={{ scale: [1, 1.4, 1], opacity: [0.4, 1, 0.4] }}
+              transition={{ duration: 0.8, delay: i * 0.2, repeat: Infinity }}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1 overflow-y-auto flex flex-col">
@@ -178,15 +200,9 @@ export default function HomePage() {
             </div>
 
             {/* Outer ring decoration */}
-            <svg
-              className="absolute inset-0 w-full h-full"
-              viewBox="0 0 208 208"
-              fill="none"
-            >
+            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 208 208" fill="none">
               <circle
-                cx="104"
-                cy="104"
-                r="98"
+                cx="104" cy="104" r="98"
                 stroke="rgba(212,175,55,0.3)"
                 strokeWidth="1"
                 strokeDasharray="4 6"
@@ -249,9 +265,7 @@ export default function HomePage() {
           onClick={handleSave}
           className="w-full py-4 rounded-2xl font-bold text-base flex items-center justify-center gap-2 btn-press"
           style={{
-            background: count > 0
-              ? 'linear-gradient(135deg, #1B5E20, #2E7D32)'
-              : '#e5e7eb',
+            background: count > 0 ? 'linear-gradient(135deg, #1B5E20, #2E7D32)' : '#e5e7eb',
             color: count > 0 ? 'white' : '#9ca3af',
             boxShadow: count > 0 ? '0 4px 16px rgba(27,94,32,0.3)' : 'none',
           }}

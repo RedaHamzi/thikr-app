@@ -1,71 +1,92 @@
-import { useState, useEffect, useCallback } from 'react';
-import { getCurrentState, saveCurrentState } from '../services/storage';
-
-const DEBOUNCE_MS = 300;
+import { useState, useEffect, useCallback, useRef } from 'react';
+import {
+  getCurrentState,
+  saveCurrentState,
+  getThikrList,
+} from '../services/db-storage';
+import type { Thikr } from '../data/thikr-list';
 
 export function useCounter() {
-  const [selectedThikr, setSelectedThikrState] = useState<string>('subhanallah');
+  const [thikrList, setThikrList] = useState<Thikr[]>([]);
+  const [selectedThikr, setSelectedThikrState] = useState<string>('');
   const [count, setCount] = useState<number>(0);
-  const [lastSaveTime, setLastSaveTime] = useState<number>(0);
+  const [loading, setLoading] = useState(true);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Load from localStorage on mount
+  // Load thikrList + persisted state from DB on mount
   useEffect(() => {
-    const state = getCurrentState();
-    setSelectedThikrState(state.selectedThikr);
-    setCount(state.count);
+    let cancelled = false;
+    async function load() {
+      const [list, state] = await Promise.all([getThikrList(), getCurrentState()]);
+      if (cancelled) return;
+      setThikrList(list);
+
+      // Resolve selected thikr: prefer persisted, fallback to first in list
+      const savedId = state.selectedThikrId;
+      const validId = list.find(t => t.id === savedId) ? savedId : list[0]?.id ?? '';
+      setSelectedThikrState(validId);
+      setCount(state.count);
+      setLoading(false);
+    }
+    load();
+    return () => { cancelled = true; };
   }, []);
 
-  // Persist to localStorage with debounce
-  useEffect(() => {
-    const now = Date.now();
-    if (now - lastSaveTime < DEBOUNCE_MS) return;
-
-    saveCurrentState({
-      selectedThikr,
-      count,
-      lastUpdated: new Date().toISOString(),
+  // Reload thikr list (call after adding/deleting a thikr in Settings)
+  const reloadThikrList = useCallback(async () => {
+    const list = await getThikrList();
+    setThikrList(list);
+    // If current selection was deleted, fall back to first
+    setSelectedThikrState(prev => {
+      if (list.find(t => t.id === prev)) return prev;
+      return list[0]?.id ?? '';
     });
-    setLastSaveTime(now);
-  }, [selectedThikr, count]);
+  }, []);
+
+  // Debounced persist to DB
+  const persistState = useCallback((thikrId: string, newCount: number) => {
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => {
+      saveCurrentState({ selectedThikrId: thikrId, count: newCount }).catch(console.error);
+    }, 300);
+  }, []);
 
   const setSelectedThikr = useCallback((id: string) => {
     setSelectedThikrState(id);
     setCount(0);
-    saveCurrentState({
-      selectedThikr: id,
-      count: 0,
-      lastUpdated: new Date().toISOString(),
-    });
+    saveCurrentState({ selectedThikrId: id, count: 0 }).catch(console.error);
   }, []);
 
   const increment = useCallback(() => {
-    setCount(prev => prev + 1);
-  }, []);
+    setCount(prev => {
+      const next = prev + 1;
+      persistState(selectedThikr, next);
+      return next;
+    });
+  }, [selectedThikr, persistState]);
 
   const decrement = useCallback(() => {
-    setCount(prev => Math.max(0, prev - 1));
-  }, []);
+    setCount(prev => {
+      const next = Math.max(0, prev - 1);
+      persistState(selectedThikr, next);
+      return next;
+    });
+  }, [selectedThikr, persistState]);
 
   const reset = useCallback(() => {
     setCount(0);
-    saveCurrentState({
-      selectedThikr,
-      count: 0,
-      lastUpdated: new Date().toISOString(),
-    });
+    saveCurrentState({ selectedThikrId: selectedThikr, count: 0 }).catch(console.error);
   }, [selectedThikr]);
 
-  const setCountDirect = useCallback((newCount: number) => {
-    setCount(Math.max(0, newCount));
-  }, []);
-
   return {
+    thikrList,
+    reloadThikrList,
     selectedThikr,
     setSelectedThikr,
     count,
     increment,
     decrement,
     reset,
-    setCountDirect,
+    loading,
   };
 }

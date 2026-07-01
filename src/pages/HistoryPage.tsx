@@ -2,8 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Trash2, BookOpen, BarChart2 } from 'lucide-react';
-import { getHistory, clearHistory, getStats } from '../services/storage';
-import type { ThikrSession } from '../services/storage';
+import { getHistory, clearHistory, getStats } from '../services/db-storage';
+import type { ThikrSession } from '../services/db-storage';
 import IslamicHeader from '../components/IslamicHeader';
 import HistoryItem from '../components/HistoryItem';
 
@@ -12,28 +12,28 @@ export default function HistoryPage() {
   const isRtl = i18n.language === 'ar';
   const [history, setHistory] = useState<ThikrSession[]>([]);
   const [showConfirm, setShowConfirm] = useState(false);
-  const stats = getStats();
+  const [stats, setStats] = useState({ totalCount: 0, totalSessions: 0 });
 
-  const loadHistory = useCallback(() => {
-    setHistory(getHistory());
+  const loadHistory = useCallback(async () => {
+    const [hist, s] = await Promise.all([getHistory(), getStats()]);
+    setHistory(hist);
+    setStats({ totalCount: s.totalCount, totalSessions: s.totalSessions });
   }, []);
 
   useEffect(() => {
     loadHistory();
   }, [loadHistory]);
 
-  const handleClear = useCallback(() => {
-    clearHistory();
+  const handleClear = useCallback(async () => {
+    await clearHistory();
     setHistory([]);
+    setStats({ totalCount: 0, totalSessions: 0 });
     setShowConfirm(false);
   }, []);
 
   return (
     <div className="flex-1 overflow-y-auto flex flex-col">
-      <IslamicHeader
-        title={t('history.title')}
-        compact
-      />
+      <IslamicHeader title={t('history.title')} compact />
 
       {/* Stats bar */}
       {history.length > 0 && (

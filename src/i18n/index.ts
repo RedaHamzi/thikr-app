@@ -1,8 +1,9 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { getLanguage } from '../services/storage';
 
-// Inline translations for fast startup (no HTTP fetch needed)
+// Language is loaded from DB asynchronously after init — default to 'ar'
+// The App component updates i18n.language once the DB is ready.
+
 const ar = {
   app: {
     title: 'عداد الأذكار',
@@ -74,6 +75,20 @@ const ar = {
     total_sessions: 'إجمالي الجلسات',
     best_streak: 'أفضل سلسلة',
     about_text: 'تطبيق عداد الأذكار الإسلامية. صمم لمساعدتك على المداومة على الذكر يوميًا.',
+  },
+  athkar: {
+    manage: 'إدارة الأذكار',
+    add: 'إضافة ذكر جديد',
+    save_btn: 'إضافة',
+    name_ar: 'الاسم بالعربية',
+    name_en: 'الاسم بالإنجليزية',
+    translation: 'الترجمة',
+    target: 'العدد المستهدف',
+    add_success: 'تمت الإضافة ✨',
+    delete_success: 'تم الحذف',
+    error_name_required: 'الاسم العربي مطلوب',
+    error_target: 'العدد يجب أن يكون رقماً موجباً',
+    cannot_delete_last: 'لا يمكن حذف آخر ذكر',
   },
 };
 
@@ -149,12 +164,26 @@ const en = {
     best_streak: 'Best Streak',
     about_text: 'Islamic Thikr Counter App. Designed to help you maintain your daily remembrance of Allah.',
   },
+  athkar: {
+    manage: 'Manage Athkar',
+    add: 'Add New Thikr',
+    save_btn: 'Add',
+    name_ar: 'Arabic Name',
+    name_en: 'English Name',
+    translation: 'Translation',
+    target: 'Target Count',
+    add_success: 'Thikr added ✨',
+    delete_success: 'Deleted',
+    error_name_required: 'Arabic name is required',
+    error_target: 'Target must be a positive number',
+    cannot_delete_last: 'Cannot delete the last Thikr',
+  },
 };
 
 i18n
   .use(initReactI18next)
   .init({
-    lng: getLanguage(),
+    lng: 'ar', // Will be overridden after DB loads
     fallbackLng: 'ar',
     supportedLngs: ['ar', 'en'],
     resources: {
