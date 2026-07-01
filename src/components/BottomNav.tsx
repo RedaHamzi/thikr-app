@@ -37,7 +37,7 @@ export default function BottomNav() {
                 className={`flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl w-full
                   ${isActive ? 'text-islamic-green' : 'text-gray-400'}`}
               >
-                <div className="relative">
+                <div className="relative flex items-center justify-center">
                   <Icon
                     size={22}
                     className={`transition-colors duration-200 ${
@@ -48,7 +48,7 @@ export default function BottomNav() {
                   {isActive && (
                     <motion.div
                       layoutId="nav-indicator"
-                      className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-islamic-green"
+                      className="absolute -bottom-1 left-0 right-0 mx-auto w-1 h-1 rounded-full bg-islamic-green"
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                     />
                   )}
