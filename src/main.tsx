@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import appIcon from '../assets/icon.png'
 import ReactDOM from 'react-dom/client'
 import App from './App'
 import './i18n'
@@ -41,30 +42,16 @@ function Root() {
         style={{
           height: '100%',
           display: 'flex',
-          flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#FFF8E7',
+          background: '#ffffff',
         }}
       >
-        <div
-          style={{
-            width: 80,
-            height: 80,
-            borderRadius: 20,
-            background: 'linear-gradient(135deg, #1B5E20, #2E7D32)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 40,
-            marginBottom: 16,
-          }}
-        >
-          📿
-        </div>
-        <p style={{ fontFamily: 'Cairo, sans-serif', color: '#1A1A2E', fontWeight: 700, fontSize: 20 }}>
-          عداد الأذكار
-        </p>
+        <img
+          src={appIcon}
+          alt="App Icon"
+          style={{ width: 150, height: 150, objectFit: 'contain', borderRadius: 24 }}
+        />
       </div>
     )
   }
