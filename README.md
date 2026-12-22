@@ -10,7 +10,7 @@ All data is stored locally on the device in SQLite: `@capacitor-community/sqlite
 
 ## Features
 
-- **12 seeded athkar** — SubhanAllah, Alhamdulillah, Allahu Akbar, La ilaha illAllah, Astaghfirullah, and more, each with Arabic text, an English name and transliteration, and an optional target count (such as 33, 100, or 7).
+- **12 seeded athkar** — SubhanAllah, Alhamdulillah, Allahu Akbar, La ilaha illAllah, Astaghfirullah, and more, each with Arabic text, an English name and translation/meaning, and an optional target count (such as 33, 100, or 7).
 - **Tap counter** — a large animated counter button with tap ripples, a target progress bar, decrement, and reset.
 - **Session persistence** — the selected thikr and current count are persisted to SQLite (debounced) and restored when the app reopens.
 - **Session history** — saving a session records the thikr, count, date, and time. The History tab shows total count and session count, lists each saved session, and can clear all history after confirmation.
